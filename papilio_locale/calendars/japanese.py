@@ -27,7 +27,8 @@ _calendar = cast(_Native, import_module("japanera")).EraDate
 
 def parse(value: str, /, *, pattern: str = _PATTERN) -> date:
     """Read an era date without guessing between multiple matching eras."""
-    normalized = ascii_digits(value.strip())
+    stripped = value.strip()
+    normalized = ascii_digits(stripped)
     matches = _calendar.strptime(normalized, pattern)
     if len(matches) != 1:
         raise ValueError(f"{value!r} does not identify a unique Japanese era date.")

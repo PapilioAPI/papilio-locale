@@ -29,7 +29,8 @@ class Locale:
         timezone: str | tzinfo | None = None,
         numbering_system: str = "latn",
     ) -> None:
-        self._locale = BabelLocale.parse(tag.replace("_", "-"), sep="-")
+        normalized = tag.replace("_", "-")
+        self._locale = BabelLocale.parse(normalized, sep="-")
         zone = ZoneInfo(timezone) if isinstance(timezone, str) else timezone
         self._format = Format(self._locale, zone, numbering_system=numbering_system)
 

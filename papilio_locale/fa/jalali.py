@@ -43,7 +43,8 @@ def parse(
     language: Literal["fa", "en"] = "fa",
 ) -> date:
     """Read a Jalali date and return a standard Python date."""
-    normalized = ascii_digits(value.strip())
+    stripped = value.strip()
+    normalized = ascii_digits(stripped)
     return _calendar.strptime(normalized, pattern, locale=language).to_gregorian()
 
 
@@ -68,7 +69,8 @@ def parse_datetime(
     language: Literal["fa", "en"] = "fa",
 ) -> datetime:
     """Parse a Jalali date and time, preserving any explicit UTC offset."""
-    normalized = ascii_digits(value.strip())
+    stripped = value.strip()
+    normalized = ascii_digits(stripped)
     return _clock.strptime(normalized, pattern, locale=language).to_gregorian()
 
 

@@ -7,7 +7,8 @@ from ..text import ascii_digits
 
 def parse(value: str, /) -> date:
     """Read an Umm al-Qura date in year-month-day or year/month/day order."""
-    normalized = ascii_digits(value.strip()).replace("/", "-")
+    stripped = value.strip()
+    normalized = ascii_digits(stripped).replace("/", "-")
     return Hijri.fromisoformat(normalized).to_gregorian()
 
 

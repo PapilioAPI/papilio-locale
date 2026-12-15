@@ -87,14 +87,16 @@ class Parser:
 
     def parse_time(self, value: str, /) -> time:
         """Read the clock from a localized time or dated timestamp."""
-        normalized = ascii_digits(value.strip())
+        stripped = value.strip()
+        normalized = ascii_digits(stripped)
         parsed = self._clock.get_date_data(normalized)
         if parsed.date_obj is None or parsed.period != "time":
             raise ValueError(f"Could not parse a clock time from {value!r}.")
         return parsed.date_obj.timetz()
 
     def _read(self, value: str, /) -> datetime:
-        normalized = ascii_digits(value.strip())
+        stripped = value.strip()
+        normalized = ascii_digits(stripped)
         parsed = self._parser.get_date_data(normalized).date_obj
         if parsed is None:
             raise ValueError(f"Could not parse a complete date from {value!r}.")

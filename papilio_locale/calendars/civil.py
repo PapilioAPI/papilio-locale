@@ -51,13 +51,17 @@ class CivilCalendar:
         return result
 
     def parse(self, value: str, /) -> date:
-        normalized = ascii_digits(value.strip())
+        stripped = value.strip()
+        normalized = ascii_digits(stripped)
         fields = _DATE_FIELDS.fullmatch(normalized)
         if fields is None:
             raise ValueError(
                 "Expected a date in year-month-day or year/month/day order."
             )
-        return self.to_date(int(fields[1]), int(fields[3]), int(fields[4]))
+        year = int(fields[1])
+        month = int(fields[3])
+        day = int(fields[4])
+        return self.to_date(year, month, day)
 
     def format(self, value: date, /) -> str:
         year, month, day = self.from_date(value)

@@ -32,9 +32,10 @@ class Analyzer:
 
     def lemmas(self, word: str, /) -> tuple[str, ...]:
         """Return distinct dictionary forms in analyzer ranking order."""
-        return tuple(
-            dict.fromkeys(form.normal_form for form in self._analyzer.parse(word))
+        unique = dict.fromkeys(
+            (form.normal_form for form in self._analyzer.parse(word))
         )
+        return tuple(unique)
 
     def inflect(self, word: str, /, *grammemes: str) -> str | None:
         """Return the first word form matching the requested grammatical tags."""

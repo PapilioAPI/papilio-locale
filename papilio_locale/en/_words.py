@@ -11,8 +11,11 @@ def plural(noun: str, /, *, count: int = 2) -> str:
 
 
 def ordinal(value: int, /) -> str:
-    return _words.ordinal(str(value))
+    value_text = str(value)
+    return _words.ordinal(value_text)
 
 
 def number_to_words(value: int, /) -> str:
-    return cast(str, _words.number_to_words(str(value), wantlist=False))
+    value_text = str(value)
+    words = _words.number_to_words(value_text, wantlist=False)
+    return cast(str, words)
