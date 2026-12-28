@@ -1,5 +1,7 @@
 # Locale
 
+> Development checkout · [Install from source](../README.md#install-from-source) first. Use the matching checkout for any Papilio package named in the examples.
+
 The base install includes Babel formatting and timezone data. Install
 one or more language extras, or every integration together.
 

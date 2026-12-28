@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Format local values, translate messages and work with language-specific dates and calendars.
+
+## Earlier releases
+
+
 ## 0.1.0
 
 - Extract locale-aware formatting, translation catalogs, and language helpers

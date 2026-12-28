@@ -1,5 +1,7 @@
 # Dates and calendars
 
+> Development checkout · [Install from source](../README.md#install-from-source) first. Use the matching checkout for any Papilio package named in the examples.
+
 Use the standard-library ISO parsers for machine input, the optional
 DateParser integration for human input, and an explicit calendar for
 non-Gregorian values.

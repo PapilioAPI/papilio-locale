@@ -1,63 +1,41 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amupouya/papilio-locale/main/assets/logo-dark.webp">
-    <img src="https://raw.githubusercontent.com/amupouya/papilio-locale/main/assets/logo-light.webp" width="540" alt="Papilio Locale">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" width="540" alt="Papilio Locale">
   </picture>
   <h1>Papilio Locale</h1>
-  <p>Typed localization, date parsing, and calendar tools for modular Python applications.</p>
-  <p>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/CHANGELOG.md"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-087D4F"></a>
-    <a href="https://pypi.org/project/papilio-locale/"><img alt="Published version on PyPI" src="https://img.shields.io/pypi/v/papilio-locale?color=087D4F"></a>
-    <a href="https://github.com/amupouya/papilio-locale/actions/workflows/ci.yml"><img alt="CI status on main" src="https://github.com/amupouya/papilio-locale/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push"></a>
-    <a href="https://t.me/papilio_framework"><img alt="Papilio Telegram channel" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
-    <a href="https://pypi.org/project/papilio-locale/"><img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
-  </p>
-  <p>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/docs/README.md">Documentation</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/releases">Releases</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/CHANGELOG.md">Changelog</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/README.fa.md">فارسی</a>
-  </p>
 </div>
 
-Format values for the reader, parse dates in a known language, and convert
-between calendars without relying on process-wide locale settings. Use it
-in an application, a worker, or a Python script. Language and calendar
-backends are independently installable.
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-## Quickstart
+Format local values, translate messages and work with language-specific dates and calendars.
 
-Install Papilio Locale on Python 3.11–3.14.
+Use text normalization directly. Choose language packs and calendar conversions according to the locales you serve.
+
+## Install from source
+
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
-python -m pip install papilio-locale
+python -m pip install .
 ```
 
-Save this as `example.py` and run `python example.py`. It prints `1.234,50 €`.
+## Example
 
 ```python
-from decimal import Decimal
+from papilio_locale import text
 
-from papilio_locale.formatting import Locale
-
-report = Locale("de-DE", timezone="Europe/Berlin")
-print(report.currency(Decimal("1234.50"), "EUR"))
+assert text.ascii_digits("۱۲۳") == "123"
 ```
 
-| Capability | What you can do |
-| --- | --- |
-| Formatting | Format numbers, currencies, units, lists, relative time, and date ranges. Parse localized decimal input. |
-| Languages and translation | Use gettext catalogs and opt-in operations for twelve languages, including Persian normalization and Jalali dates. |
-| Dates and timezones | Parse ISO or human dates, validate ambiguous or nonexistent wall times, and add Gregorian months. |
-| Calendars | Convert Jalali, Umm al-Qura, Japanese-era, Chinese lunar, and additional civil dates. |
+## Optional features
 
-See the [language and formatting guide](https://github.com/amupouya/papilio-locale/blob/main/docs/locale.md), the
-[dates and calendars guide](https://github.com/amupouya/papilio-locale/blob/main/docs/dates.md), and the [contributor guide](https://github.com/amupouya/papilio-locale/blob/main/CONTRIBUTING.md).
+`all`, `ar`, `calendar-chinese`, `calendar-civil`, `calendar-hijri`, `calendar-japanese`, `calendars`, `dates`, `de`, `en`, `es`, `fa`, `fr`, `hi`, `ja`, `pt`, `ru`, `tr`, `zh`
 
-Powered by [Babel](https://babel.pocoo.org/), Python's gettext and zoneinfo,
-and optional native language and calendar libraries.
+Example installation
 
-## License
+```sh
+python -m pip install ".[ar]"
+```
 
-[MIT](https://github.com/amupouya/papilio-locale/blob/main/LICENSE)
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-locale/issues)

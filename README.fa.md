@@ -1,44 +1,41 @@
-<div align="center" dir="rtl">
+<div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amupouya/papilio-locale/main/assets/logo-dark.webp">
-    <img src="https://raw.githubusercontent.com/amupouya/papilio-locale/main/assets/logo-light.webp" width="540" alt="Papilio Locale">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" width="540" alt="Papilio Locale">
   </picture>
   <h1>Papilio Locale</h1>
-  <p>ابزارهای تایپ‌دار محلی‌سازی، خواندن تاریخ و تقویم برای برنامه‌های ماژولار پایتون</p>
-  <p>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/CHANGELOG.md"><img alt="نسخهٔ مخزن 0.1.0" src="https://img.shields.io/badge/version-0.1.0-087D4F"></a>
-    <a href="https://pypi.org/project/papilio-locale/"><img alt="نسخهٔ منتشرشده در PyPI" src="https://img.shields.io/pypi/v/papilio-locale?color=087D4F"></a>
-    <a href="https://github.com/amupouya/papilio-locale/actions/workflows/ci.yml"><img alt="وضعیت CI روی main" src="https://github.com/amupouya/papilio-locale/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push"></a>
-    <a href="https://t.me/papilio_framework"><img alt="کانال تلگرام Papilio" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
-    <a href="https://pypi.org/project/papilio-locale/"><img alt="پایتون 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&amp;logoColor=white"></a>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-7C3AED"></a>
-  </p>
-  <p>
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/docs/README.md">مستندات</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/releases">انتشارها</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/CHANGELOG.md">تغییرات</a> ·
-    <a href="https://github.com/amupouya/papilio-locale/blob/main/README.md">English</a>
-  </p>
 </div>
 
-عدد، ارز و تاریخ را متناسب با زبان خواننده نمایش دهید. تاریخ فارسی و
-تقویم‌های دیگر را با انتخاب صریح تقویم بخوانید، بدون اینکه تنظیمات سراسری
-زبان فرایند تغییر کند. افزونه‌های زبان و تقویم جداگانه نصب می‌شوند.
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-برای نمونهٔ فارسی، بسته را با افزونهٔ `fa` نصب کنید.
+قالب‌بندی داده‌های محلی، ترجمهٔ پیام و کار با تاریخ و تقویم‌های مختلف.
+
+برای یکدست‌سازی متن از ابزارهای پایه استفاده کنید. بستهٔ زبانی و تبدیل تقویم را متناسب با کاربران نصب کنید.
+
+## نصب از سورس
+
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install 'papilio-locale[fa]'
+python -m pip install .
 ```
+
+## نمونه
 
 ```python
-from papilio_locale.fa import jalali
+from papilio_locale import text
 
-print(jalali.parse("۱۴۰۳/۰۱/۰۱"))
+assert text.ascii_digits("۱۲۳") == "123"
 ```
 
-خروجی `2024-03-20` است. برای فهرست زبان‌ها و مثال‌های بیشتر،
-[راهنمای قالب‌بندی و زبان](https://github.com/amupouya/papilio-locale/blob/main/docs/locale.md) و [راهنمای تاریخ و تقویم](https://github.com/amupouya/papilio-locale/blob/main/docs/dates.md)
-را بخوانید.
+## امکانات اختیاری
 
-[مجوز MIT](https://github.com/amupouya/papilio-locale/blob/main/LICENSE)
+`all`, `ar`, `calendar-chinese`, `calendar-civil`, `calendar-hijri`, `calendar-japanese`, `calendars`, `dates`, `de`, `en`, `es`, `fa`, `fr`, `hi`, `ja`, `pt`, `ru`, `tr`, `zh`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install ".[ar]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-locale/issues)
