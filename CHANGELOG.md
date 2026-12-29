@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.0.1
 
 Format local values, translate messages and work with language-specific dates and calendars.
 
