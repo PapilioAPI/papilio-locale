@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Locale">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Locale">
   </picture>
   <h1>Papilio Locale</h1>
 </div>
@@ -12,9 +12,9 @@
 
 برای یکدست‌سازی متن از ابزارهای پایه استفاده کنید. بستهٔ زبانی و تبدیل تقویم را متناسب با کاربران نصب کنید.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install .
@@ -37,5 +37,9 @@ assert text.ascii_digits("۱۲۳") == "123"
 ```sh
 python -m pip install ".[ar]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-helpers`](https://github.com/PapilioAPI/papilio-helpers) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-locale/issues)
